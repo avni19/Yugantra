@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yugantra — Handcrafted Indian Fashion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ─── RESET ─────────────────────────────────────────── */
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Jost',sans-serif;color:#1C1C1C;background:#FAF7F2;overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+    ul{list-style:none}
+    button{cursor:pointer;font-family:inherit;border:none;background:none}
+    img{display:block;max-width:100%}
+
+    /* ─── VARIABLES ──────────────────────────────────────── */
+    :root{
+      --gold:#C9A96E;--gold-l:#E0C48A;--gold-d:#A88040;
+      --cream:#FAF7F2;--cream-d:#F0EBE3;--charcoal:#1C1C1C;
+      --dark:#1a1208;--dark-mid:#2d2010;
+      --muted:rgba(28,28,28,.55);--border:rgba(28,28,28,.1);
+      --sh:0 4px 24px rgba(0,0,0,.08);--sh-lg:0 12px 48px rgba(0,0,0,.14);
+    }
+    ::-webkit-scrollbar{width:4px}
+    ::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+
+    /* ─── ANNOUNCEMENT BAR ───────────────────────────────── */
+    .ann-bar{
+      background:#1C1208;color:var(--gold);
+      font-size:11px;letter-spacing:1.5px;
+      padding:8px 40px;
+      display:flex;align-items:center;justify-content:space-between;
+    }
+    .ann-left{display:flex;gap:28px;align-items:center}
+    .ann-item{display:flex;align-items:center;gap:6px}
+    .ann-sep{opacity:.25;font-size:14px}
+    .ann-right{display:flex;gap:16px;align-items:center;cursor:pointer;opacity:.75;transition:opacity .2s}
+    .ann-right:hover{opacity:1}
+
+    /* ─── NAV ────────────────────────────────────────────── */
+    nav.main-nav{
+      background:var(--cream);
+      border-bottom:1px solid rgba(0,0,0,.07);
+      position:sticky;top:0;z-index:200;
+      padding:0 40px;height:68px;
+      display:flex;align-items:center;justify-content:space-between;
+    }
+    .nav-logo{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;letter-spacing:5px;color:#1C1C1C;cursor:pointer}
+    .nav-logo span{color:var(--gold)}
+    .nav-links{display:flex;gap:36px}
+    .nav-links a{
+      font-size:11px;letter-spacing:3px;text-transform:uppercase;
+      color:#3a3020;font-weight:400;padding-bottom:4px;
+      border-bottom:2px solid transparent;transition:color .2s,border-color .2s;
+    }
+    .nav-links a:hover,.nav-links a.active{color:var(--gold);border-bottom-color:var(--gold)}
+    .nav-icons{display:flex;gap:22px;align-items:center}
+    .nav-icon{color:#3a3020;transition:color .2s;position:relative;padding:4px}
+    .nav-icon:hover{color:var(--gold)}
+    .cart-badge{
+      position:absolute;top:-6px;right:-6px;width:16px;height:16px;
+      border-radius:50%;background:var(--gold);color:#1C1C1C;
+      font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;
+    }
+
+    /* ─── HERO CAROUSEL ──────────────────────────────────── */
+    .hero-wrap{position:relative;overflow:hidden;height:92vh;min-height:600px;background:var(--dark)}
+    .hero-slides{display:flex;height:100%;transition:transform .8s cubic-bezier(.25,.46,.45,.94)}
+    .hero-slide{min-width:100%;height:100%;position:relative;flex-shrink:0}
+    .hero-slide img{width:100%;height:100%;object-fit:cover;object-position:center center;filter:brightness(.72)}
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(105deg,rgba(26,18,8,.8) 0%,rgba(26,18,8,.35) 55%,transparent 100%)}
+    .hero-content{
+      position:absolute;bottom:0;left:0;top:0;
+      display:flex;flex-direction:column;justify-content:center;
+      padding:0 80px;max-width:660px;
+    }
+    .hero-eyebrow{font-size:11px;letter-spacing:6px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;font-weight:500}
+    .hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(46px,5.5vw,76px);font-weight:300;line-height:1.07;color:#FAF7F2;margin-bottom:24px}
+    .hero-title em{color:var(--gold);font-style:italic}
+    @keyframes wordReveal{
+      0%  {opacity:0;transform:translateY(28px) scale(.94);filter:blur(8px);text-shadow:0 0 0 transparent}
+      42% {opacity:1;transform:translateY(0) scale(1);filter:blur(0);text-shadow:0 0 40px rgba(201,169,110,.9),0 0 80px rgba(201,169,110,.45),0 0 120px rgba(201,169,110,.2)}
+      72% {text-shadow:0 0 22px rgba(201,169,110,.55),0 0 45px rgba(201,169,110,.2)}
+      100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0);text-shadow:0 0 0 transparent}
+    }
+    .hw{display:inline-block;opacity:0}
+    .hw.run{animation:wordReveal .75s cubic-bezier(.25,.46,.45,.94) forwards}
+    .hero-sub{font-size:14px;color:rgba(250,247,242,.72);line-height:1.85;margin-bottom:36px;max-width:420px}
+    .hero-btns{display:flex;gap:16px;flex-wrap:wrap}
+    .btn-gold{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:14px 36px;background:var(--gold);color:#1C1C1C;
+      font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:500;
+      transition:background .2s,transform .2s,box-shadow .2s;border:none;cursor:pointer;
+    }
+    .btn-gold:hover{background:var(--gold-l);transform:translateY(-1px);box-shadow:0 8px 32px rgba(201,169,110,.45)}
+    .btn-ghost{
+      padding:14px 36px;background:transparent;color:#FAF7F2;
+      border:1px solid rgba(250,247,242,.38);
+      font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:300;
+      transition:border-color .2s,color .2s;cursor:pointer;
+    }
+    .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+    .hero-tags{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+    .hero-tag{font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;background:rgba(201,169,110,.1);color:var(--gold);border:1px solid rgba(201,169,110,.22)}
+    .hero-prev,.hero-next{
+      position:absolute;top:50%;transform:translateY(-50%);z-index:10;
+      width:48px;height:48px;border:1px solid rgba(201,169,110,.4);
+      background:rgba(26,18,8,.4);color:var(--gold);
+      display:flex;align-items:center;justify-content:center;font-size:22px;
+      transition:background .2s;cursor:pointer;
+    }
+    .hero-prev:hover,.hero-next:hover{background:rgba(201,169,110,.2)}
+    .hero-prev{left:32px}.hero-next{right:32px}
+    .hero-dots{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:10}
+    .hero-dot{width:7px;height:7px;border-radius:50%;background:rgba(250,247,242,.4);cursor:pointer;transition:background .3s,transform .3s;border:none}
+    .hero-dot.active{background:var(--gold);transform:scale(1.3)}
+
+    /* ─── FEATURE STRIP ──────────────────────────────────── */
+    .feat-strip{background:#1C1208;border-top:1px solid rgba(201,169,110,.15)}
+    .feat-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+    .feat-item{display:flex;align-items:flex-start;gap:16px;padding:24px 36px;border-right:1px solid rgba(201,169,110,.1)}
+    .feat-item:last-child{border-right:none}
+    .feat-icon{flex-shrink:0;margin-top:2px}
+    .feat-title{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#FAF7F2;font-weight:500;margin-bottom:4px}
+    .feat-desc{font-size:12px;color:rgba(250,247,242,.48);line-height:1.6}
+
+    /* ─── SECTIONS ───────────────────────────────────────── */
+    section{padding:88px 56px}
+    .sec-eyebrow{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+    .sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,4vw,54px);font-weight:300;color:var(--charcoal);margin-bottom:14px}
+    .sec-title em{color:var(--gold);font-style:italic}
+    .sec-desc{font-size:14px;color:var(--muted);max-width:500px;line-height:1.85}
+    .sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:52px;flex-wrap:wrap;gap:16px}
+    .link-arrow{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:8px;transition:gap .2s}
+    .link-arrow:hover{gap:14px}
+
+    /* ─── CATEGORY CARDS ─────────────────────────────────── */
+    .cats-section{background:var(--cream-d)}
+    .cats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .cat-card{position:relative;overflow:hidden;border-radius:10px;aspect-ratio:4/5;cursor:pointer;background:#0d0a04}
+    .cat-card img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .6s ease,filter .4s ease;filter:brightness(.82)}
+    .cat-card:hover img{transform:scale(1.06);filter:brightness(.72)}
+    .cat-card-over{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,18,8,.88) 0%,rgba(26,18,8,.1) 55%)}
+    .cat-card-body{position:absolute;bottom:0;left:0;right:0;padding:28px}
+    .cat-card-name{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;color:#FAF7F2;margin-bottom:6px}
+    .cat-card-count{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(250,247,242,.6);margin-bottom:14px}
+    .cat-card-link{display:inline-flex;align-items:center;gap:7px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+    .cat-card:hover .cat-card-link{opacity:1;transform:translateY(0)}
+
+    /* ─── PRODUCT CARD ───────────────────────────────────── */
+    .prod-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+    .prod-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+    .prod-card{background:white;border-radius:6px;overflow:hidden;cursor:pointer;transition:box-shadow .3s,transform .3s;position:relative}
+    .prod-card:hover{box-shadow:var(--sh-lg);transform:translateY(-5px)}
+    .prod-img-wrap{position:relative;overflow:hidden;aspect-ratio:3/4;background:var(--cream-d)}
+    .prod-img-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;transition:opacity .55s ease,transform .6s ease}
+    .prod-img-wrap .img-hover{opacity:0}
+    .prod-card:hover .img-hover{opacity:1}
+    .prod-card:hover .img-primary{opacity:0}
+    .prod-card:hover .prod-img-wrap img{transform:scale(1.04)}
+    .prod-badge{position:absolute;top:12px;left:12px;z-index:2;background:var(--gold);color:#1C1C1C;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;font-weight:600}
+    .prod-badge.badge-new{background:#2C7A3A;color:white}
+    .prod-badge.badge-trend{background:#1A3A5C;color:white}
+    .prod-wish{position:absolute;top:12px;right:12px;z-index:2;width:32px;height:32px;border-radius:50%;background:white;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;box-shadow:0 2px 8px rgba(0,0,0,.14);cursor:pointer;border:none}
+    .prod-card:hover .prod-wish{opacity:1}
+    .prod-wish.active svg{fill:#E05252;stroke:#E05252}
+    .prod-info{padding:16px 16px 0}
+    .prod-cat{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+    .prod-name{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:400;color:var(--charcoal);margin-bottom:10px;line-height:1.25}
+    .prod-price-row{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+    .prod-price{font-size:16px;font-weight:500}
+    .prod-mrp{font-size:13px;color:var(--muted);text-decoration:line-through}
+    .prod-off{font-size:11px;color:#2C7A3A;font-weight:500}
+    .prod-add{
+      width:100%;padding:11px;background:var(--charcoal);color:var(--cream);
+      font-size:10px;letter-spacing:2.5px;text-transform:uppercase;font-weight:500;
+      border:none;cursor:pointer;margin-top:12px;
+      transform:translateY(100%);opacity:0;
+      transition:transform .3s,opacity .3s,background .2s;
+    }
+    .prod-card:hover .prod-add{transform:translateY(0);opacity:1}
+    .prod-add:hover{background:var(--gold);color:#1C1C1C}
+
+    /* ─── SHAWLS SECTION ─────────────────────────────────── */
+    .shawls-section{background:#1a1208}
+    .shawls-section .sec-title{color:#FAF7F2}
+    .shawls-section .sec-desc{color:rgba(250,247,242,.6)}
+    .shawls-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .shawl-card{position:relative;overflow:hidden;border-radius:8px;cursor:pointer;background:#0d0a04}
+    .shawl-card-img{aspect-ratio:3/4;overflow:hidden}
+    .shawl-card-img img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .6s ease;filter:brightness(.88)}
+    .shawl-card:hover .shawl-card-img img{transform:scale(1.06)}
+    .shawl-card-over{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,18,8,.92) 0%,transparent 55%);pointer-events:none}
+    .shawl-card-info{position:absolute;bottom:0;left:0;right:0;padding:22px}
+    .shawl-card-cat{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+    .shawl-card-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;color:#FAF7F2;margin-bottom:8px}
+    .shawl-price-row{display:flex;align-items:center;gap:8px}
+    .shawl-price{font-size:16px;font-weight:500;color:#FAF7F2}
+    .shawl-mrp{font-size:12px;color:rgba(250,247,242,.4);text-decoration:line-through}
+    .shawl-off{font-size:10px;color:rgba(201,169,110,.85)}
+    .shawl-add{
+      margin-top:14px;width:100%;padding:10px;
+      background:transparent;border:1px solid rgba(201,169,110,.45);
+      color:var(--gold);font-size:10px;letter-spacing:2px;text-transform:uppercase;
+      cursor:pointer;
+      transform:translateY(10px);opacity:0;
+      transition:transform .3s,opacity .3s,background .2s,color .2s;
+    }
+    .shawl-card:hover .shawl-add{transform:translateY(0);opacity:1}
+    .shawl-add:hover{background:var(--gold);color:#1C1C1C}
+    .shawl-badge{position:absolute;top:12px;left:12px;z-index:2;background:var(--gold);color:#1C1C1C;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;font-weight:600}
+    .shawl-badge.snew{background:#2C7A3A;color:white}
+    .shawl-badge.strend{background:#1A3A5C;color:white}
+
+    /* ─── LIFESTYLE GALLERY ──────────────────────────────── */
+    .gallery-section{background:var(--charcoal);padding:80px 56px}
+    .gallery-section .sec-title{color:#FAF7F2}
+    .gallery-section .sec-eyebrow{color:var(--gold)}
+    .gallery-section .sec-desc{color:rgba(250,247,242,.6)}
+    .gallery-mosaic{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      grid-auto-rows:220px;
+      gap:10px;
+    }
+    .gm-item{overflow:hidden;border-radius:4px;position:relative;background:#0d0a04;cursor:pointer}
+    .gm-item img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .55s ease}
+    .gm-item:hover img{transform:scale(1.07)}
+    .gm-item.tall{grid-row:span 2}
+    .gm-item.wide{grid-column:span 2}
+    .gm-item .g-over{position:absolute;inset:0;background:rgba(26,18,8,0);transition:background .3s;display:flex;align-items:center;justify-content:center}
+    .gm-item:hover .g-over{background:rgba(26,18,8,.35)}
+    .g-tag{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);padding:6px 14px;opacity:0;transition:opacity .3s}
+    .gm-item:hover .g-tag{opacity:1}
+
+    /* ─── BRAND STORY ────────────────────────────────────── */
+    .brand-section{
+      background:linear-gradient(135deg,#2d2010 0%,#1e1509 55%,#181008 100%);
+      padding:100px 56px;
+      display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+    }
+    .brand-imgs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .brand-img-main{grid-row:span 2;border-radius:8px;overflow:hidden;aspect-ratio:3/4}
+    .brand-img-sm{border-radius:8px;overflow:hidden;aspect-ratio:1}
+    .brand-img-main img,.brand-img-sm img{width:100%;height:100%;object-fit:cover;object-position:center top}
+    .brand-text .sec-title{color:#FAF7F2;margin-bottom:20px}
+    .brand-text p{font-size:14px;color:rgba(250,247,242,.68);line-height:1.9;margin-bottom:18px}
+    .brand-stats{display:flex;gap:40px;margin-top:32px;flex-wrap:wrap}
+    .stat-num{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:300;color:var(--gold);display:block;line-height:1}
+    .stat-lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(250,247,242,.5);margin-top:6px}
+
+    /* ─── TESTIMONIALS ───────────────────────────────────── */
+    .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:52px}
+    .testi-card{background:white;padding:28px;border-radius:6px;border:1px solid var(--border)}
+    .testi-stars{color:var(--gold);font-size:16px;letter-spacing:2px;margin-bottom:14px}
+    .testi-text{font-size:14px;color:var(--muted);line-height:1.85;margin-bottom:18px;font-style:italic}
+    .testi-name{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:500}
+    .testi-city{font-size:11px;letter-spacing:1px;color:var(--gold);margin-top:2px}
+
+    /* ─── NEWSLETTER ─────────────────────────────────────── */
+    .newsletter{background:var(--gold);padding:72px 56px;display:flex;align-items:center;justify-content:space-between;gap:48px;flex-wrap:wrap}
+    .nl-text h2{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:300;color:#1C1C1C;margin-bottom:8px}
+    .nl-text p{font-size:14px;color:rgba(28,28,28,.7);line-height:1.7}
+    .nl-form{display:flex;gap:0;flex:1;max-width:440px}
+    .nl-input{flex:1;padding:15px 20px;border:none;font-family:'Jost',sans-serif;font-size:14px;background:rgba(255,255,255,.85)}
+    .nl-input:focus{outline:none;background:white}
+    .nl-btn{padding:15px 28px;background:#1C1C1C;color:white;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;border:none;cursor:pointer;transition:background .2s}
+    .nl-btn:hover{background:#333}
+
+    /* ─── FOOTER ─────────────────────────────────────────── */
+    footer{background:#1C1208;padding:68px 56px 32px}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:56px;margin-bottom:56px}
+    .footer-logo{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;letter-spacing:5px;color:#FAF7F2;margin-bottom:18px}
+    .footer-logo span{color:var(--gold)}
+    .footer-brand p{font-size:13px;color:rgba(250,247,242,.55);line-height:1.85;max-width:280px;margin-bottom:24px}
+    .footer-socials{display:flex;gap:14px}
+    .footer-soc{width:34px;height:34px;border:1px solid rgba(201,169,110,.3);display:flex;align-items:center;justify-content:center;color:var(--gold);transition:background .2s,border-color .2s;cursor:pointer;border-radius:2px}
+    .footer-soc:hover{background:rgba(201,169,110,.15);border-color:var(--gold)}
+    .footer-heading{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#FAF7F2;margin-bottom:18px}
+    .footer-links{display:flex;flex-direction:column;gap:11px}
+    .footer-links a{font-size:13px;color:rgba(250,247,242,.55);transition:color .2s}
+    .footer-links a:hover{color:var(--gold)}
+    .footer-bottom{border-top:1px solid rgba(250,247,242,.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:rgba(250,247,242,.35);letter-spacing:.5px;flex-wrap:wrap;gap:12px}
+    .footer-payments{display:flex;gap:8px;flex-wrap:wrap}
+    .pay-badge{background:rgba(250,247,242,.08);border:1px solid rgba(250,247,242,.1);color:rgba(250,247,242,.5);padding:3px 10px;font-size:10px;letter-spacing:1px;border-radius:2px}
+
+    /* ─── TOAST ──────────────────────────────────────────── */
+    #toast{
+      position:fixed;bottom:32px;right:32px;z-index:9999;
+      background:var(--charcoal);color:var(--cream);
+      padding:14px 24px;border-left:3px solid var(--gold);
+      font-size:13px;letter-spacing:.5px;border-radius:2px;
+      opacity:0;transform:translateY(16px);
+      transition:all .35s;pointer-events:none;max-width:320px;
+    }
+    #toast.show{opacity:1;transform:translateY(0)}
+
+    /* ─── GOLD DIVIDER ───────────────────────────────────── */
+    .gold-line{height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);margin:0 56px}
+
+    /* ─── SCROLL REVEAL ──────────────────────────────────── */
+    .reveal{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+
+    /* ─── PAGE OVERLAYS ─────────────────────────────────── */
+    .po{position:fixed;inset:0;z-index:500;overflow-y:auto;background:var(--cream);transform:translateX(100%);transition:transform .48s cubic-bezier(.25,.46,.45,.94);will-change:transform}
+    .po.open{transform:translateX(0)}
+    .po-topbar{position:sticky;top:0;z-index:10;background:var(--cream);border-bottom:1px solid var(--border);padding:0 40px;height:64px;display:flex;align-items:center;gap:20px}
+    .po-back{display:flex;align-items:center;gap:7px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);cursor:pointer;border:none;background:none;transition:color .2s;flex-shrink:0;font-family:'Jost',sans-serif}
+    .po-back:hover{color:var(--gold)}
+    .po-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;letter-spacing:4px;color:#1C1C1C;flex:1;text-align:center}
+    .po-logo span{color:var(--gold)}
+    .po-r{flex-shrink:0;display:flex;gap:18px;align-items:center}
+    .po-cart-ic{position:relative;cursor:pointer;color:var(--charcoal);transition:color .2s}
+    .po-cart-ic:hover{color:var(--gold)}
+    /* PRODUCT DETAIL */
+    .pdp-wrap{max-width:1200px;margin:0 auto;padding:48px 40px;display:flex;gap:56px}
+    .pdp-gallery{flex:1;max-width:500px;display:flex;gap:10px}
+    .pdp-thumbs{display:flex;flex-direction:column;gap:7px;width:68px;flex-shrink:0}
+    .pdp-thumb{width:68px;height:82px;object-fit:cover;object-position:center top;border-radius:4px;cursor:pointer;border:2px solid transparent;opacity:.6;transition:opacity .2s,border-color .2s}
+    .pdp-thumb.active{border-color:var(--gold);opacity:1}
+    .pdp-main-img{flex:1;aspect-ratio:3/4;object-fit:cover;object-position:center top;border-radius:8px;background:var(--cream-d);transition:opacity .3s}
+    .pdp-info{flex:1;display:flex;flex-direction:column;gap:16px}
+    .pdp-bc{font-size:11px;color:var(--muted);letter-spacing:.5px}
+    .pdp-bc em{color:var(--gold);font-style:normal}
+    .pdp-cat-l{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+    .pdp-name{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;line-height:1.1;color:var(--charcoal)}
+    .pdp-rating{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+    .pdp-stars{color:var(--gold);letter-spacing:2px;font-size:14px}
+    .pdp-price-wrap{display:flex;align-items:baseline;gap:12px;padding:16px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+    .pdp-price{font-size:30px;font-weight:500}
+    .pdp-mrp{font-size:18px;color:var(--muted);text-decoration:line-through}
+    .pdp-off{font-size:13px;color:#2C7A3A;font-weight:500;background:rgba(44,122,58,.08);padding:3px 10px;border-radius:20px}
+    .pdp-lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+    .sz-opts{display:flex;gap:8px;flex-wrap:wrap}
+    .sz-btn{padding:8px 18px;border:1px solid var(--border);background:white;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:1px;cursor:pointer;transition:all .2s;border-radius:2px}
+    .sz-btn:hover:not(.active){border-color:var(--gold);color:var(--gold)}
+    .sz-btn.active{border-color:var(--charcoal);background:var(--charcoal);color:white}
+    .sz-note{font-size:11px;color:var(--gold);cursor:pointer;margin-left:auto;border:none;background:none}
+    .qty-wrap{display:flex;align-items:center;border:1px solid var(--border);width:fit-content}
+    .qty-btn{width:40px;height:40px;border:none;background:white;font-size:20px;cursor:pointer;transition:background .2s;color:var(--charcoal);line-height:1}
+    .qty-btn:hover{background:var(--cream-d)}
+    .qty-num{width:52px;height:40px;text-align:center;border:none;border-left:1px solid var(--border);border-right:1px solid var(--border);font-family:'Jost',sans-serif;font-size:14px;background:white;appearance:none;-moz-appearance:textfield}
+    .pdp-ctas{display:flex;gap:12px}
+    .btn-atc{flex:1;padding:16px;background:var(--charcoal);color:var(--cream);border:none;font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:500;cursor:pointer;transition:background .2s}
+    .btn-atc:hover{background:#333}
+    .btn-bn{flex:1;padding:16px;background:var(--gold);color:#1C1C1C;border:none;font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:500;cursor:pointer;transition:background .2s}
+    .btn-bn:hover{background:var(--gold-l)}
+    .pdp-accord{margin-top:8px}
+    .acc-item{border-top:1px solid var(--border)}
+    .acc-hd{display:flex;justify-content:space-between;align-items:center;padding:14px 0;cursor:pointer;font-size:13px;letter-spacing:1px;font-weight:500;background:none;border:none;width:100%;text-align:left;font-family:'Jost',sans-serif}
+    .acc-icon{font-size:20px;color:var(--gold);transition:transform .3s;flex-shrink:0}
+    .acc-item.open .acc-icon{transform:rotate(45deg)}
+    .acc-body{font-size:13px;color:var(--muted);line-height:1.85;padding-bottom:16px;display:none}
+    .acc-body.open{display:block}
+    .pdp-trust{display:flex;gap:20px;flex-wrap:wrap;margin-top:4px}
+    .trust-item{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+    .pdp-related{max-width:1200px;margin:0 auto;padding:0 40px 60px}
+    .pdp-related h3{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;margin-bottom:28px;color:var(--charcoal)}
+    /* CART PAGE */
+    .cart-po-wrap{max-width:1100px;margin:0 auto;padding:48px 40px}
+    .cart-po-title{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:300;margin-bottom:6px}
+    .cart-po-sub{font-size:12px;color:var(--muted);letter-spacing:1px;margin-bottom:36px}
+    .cart-layout{display:flex;gap:36px;align-items:flex-start}
+    .cart-items-col{flex:1}
+    .cart-sum-col{width:320px;flex-shrink:0;position:sticky;top:80px}
+    .cart-tbl{width:100%;border-collapse:collapse}
+    .cart-tbl th{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);padding:10px 0;text-align:left;font-weight:400}
+    .cart-tbl th:last-child{text-align:right}
+    .cart-row td{padding:20px 0;border-bottom:1px solid var(--border);vertical-align:middle}
+    .ci-img{width:70px;height:86px;object-fit:cover;object-position:center top;border-radius:4px}
+    .ci-cell{display:flex;align-items:center;gap:16px}
+    .ci-name{font-family:'Cormorant Garamond',serif;font-size:17px;margin-bottom:4px;line-height:1.2}
+    .ci-meta{font-size:11px;color:var(--muted);letter-spacing:.5px}
+    .ci-rm{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);cursor:pointer;margin-top:8px;display:inline-block;border:none;background:none;transition:color .2s;font-family:'Jost',sans-serif}
+    .ci-rm:hover{color:#E05252}
+    .cq-wrap{display:flex;align-items:center;border:1px solid var(--border)}
+    .cq-btn{width:32px;height:32px;border:none;background:white;font-size:16px;cursor:pointer;line-height:1}
+    .cq-btn:hover{background:var(--cream-d)}
+    .cq-num{width:36px;height:32px;text-align:center;border:none;border-left:1px solid var(--border);border-right:1px solid var(--border);font-family:'Jost',sans-serif;font-size:13px;background:white}
+    .ci-sub{font-size:15px;font-weight:500;text-align:right;white-space:nowrap}
+    .sum-box{background:white;border:1px solid var(--border);padding:24px}
+    .sum-box h3{font-family:'Cormorant Garamond',serif;font-size:22px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+    .sum-row{display:flex;justify-content:space-between;margin-bottom:12px;font-size:13px}
+    .sum-row.disc{color:#2C7A3A}
+    .sum-row.free-ship{color:#2C7A3A}
+    .sum-total{display:flex;justify-content:space-between;font-size:16px;font-weight:600;padding-top:14px;border-top:1px solid var(--border);margin-top:6px}
+    .coupon-row{display:flex;margin:18px 0}
+    .coupon-inp{flex:1;padding:11px 14px;border:1px solid var(--border);font-family:'Jost',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;background:var(--cream)}
+    .coupon-inp:focus{outline:none;border-color:var(--gold)}
+    .coupon-apply{padding:11px 16px;background:var(--charcoal);color:white;border:none;font-size:11px;letter-spacing:1.5px;cursor:pointer;transition:background .2s;font-family:'Jost',sans-serif}
+    .coupon-apply:hover{background:#444}
+    .btn-co{width:100%;padding:16px;background:var(--gold);color:#1C1C1C;border:none;font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:500;margin-top:20px;cursor:pointer;transition:background .2s;font-family:'Jost',sans-serif}
+    .btn-co:hover{background:var(--gold-l)}
+    .pay-icons{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;justify-content:center}
+    .pay-ic{font-size:10px;letter-spacing:1px;background:white;border:1px solid var(--border);padding:4px 10px;border-radius:2px;color:var(--muted)}
+    .cart-empty{text-align:center;padding:80px 20px}
+    .cart-empty-icon{font-size:60px;opacity:.2;margin-bottom:20px}
+    .cart-empty h3{font-family:'Cormorant Garamond',serif;font-size:28px;margin-bottom:12px}
+    .cart-empty p{font-size:14px;color:var(--muted);margin-bottom:24px}
+    .coupon-ok{font-size:11px;color:#2C7A3A;margin-top:-12px;margin-bottom:4px;display:none;letter-spacing:.5px}
+    @media(max-width:900px){
+      .pdp-wrap{flex-direction:column;padding:32px 24px;gap:32px}
+      .pdp-gallery{max-width:100%;flex-direction:column}
+      .pdp-thumbs{flex-direction:row;width:100%}
+      .pdp-thumb{width:60px;height:72px}
+      .pdp-main-img{aspect-ratio:4/3}
+      .cart-layout{flex-direction:column}
+      .cart-sum-col{width:100%;position:static}
+      .cart-po-wrap{padding:32px 24px}
+      .po-topbar{padding:0 24px}
+    }
+    @media(max-width:600px){
+      .pdp-wrap{padding:20px 16px}
+      .cart-po-wrap{padding:20px 16px}
+      .pdp-ctas{flex-direction:column}
+      .po-logo{display:none}
+      .pdp-related{padding:0 16px 40px}
+    }
+    /* ─── RESPONSIVE ──────────────────────────────────────── */
+    @media(max-width:1100px){
+      .prod-grid-4{grid-template-columns:repeat(3,1fr)}
+      .shawls-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:900px){
+      section{padding:64px 32px}
+      nav.main-nav{padding:0 24px}
+      .nav-links{display:none}
+      .hero-content{padding:0 48px;max-width:100%}
+      .cats-grid{grid-template-columns:1fr 1fr}
+      .prod-grid-4{grid-template-columns:repeat(2,1fr)}
+      .prod-grid-3{grid-template-columns:repeat(2,1fr)}
+      .feat-grid{grid-template-columns:repeat(2,1fr)}
+      .brand-section{grid-template-columns:1fr;gap:48px;padding:64px 32px}
+      .gallery-mosaic{grid-template-columns:repeat(2,1fr)}
+      .gallery-section,.gold-line{padding-left:32px;padding-right:32px}
+      .gold-line{margin:0 32px}
+      .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+      .ann-bar{padding:8px 24px;font-size:10px}
+      .testi-grid{grid-template-columns:1fr}
+      .newsletter{padding:52px 32px}
+    }
+    @media(max-width:600px){
+      .hero-content{padding:0 24px}
+      .hero-title{font-size:38px}
+      .cats-grid,.prod-grid-4,.prod-grid-3,.shawls-grid{grid-template-columns:1fr 1fr}
+      section{padding:52px 20px}
+      .ann-left span:not(:first-child){display:none}
+      .ann-sep{display:none}
+      .gallery-mosaic{grid-auto-rows:160px}
+      .footer-grid{grid-template-columns:1fr;gap:28px}
+      .brand-imgs{grid-template-columns:1fr}
+      .brand-img-main{grid-row:unset;aspect-ratio:4/3}
+      .brand-img-sm{display:none}
+      .newsletter{padding:40px 20px;flex-direction:column}
+      .nl-form{max-width:100%}
+      footer{padding:52px 20px 24px}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── ANNOUNCEMENT BAR ────────────────────────────────────── -->
+<div class="ann-bar">
+  <div class="ann-left">
+    <span class="ann-item">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+      Free Shipping on Orders Above ₹1999
+    </span>
+    <span class="ann-sep">|</span>
+    <span class="ann-item">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Handcrafted with ♥ in India
+    </span>
+    <span class="ann-sep">|</span>
+    <span class="ann-item">Easy Returns &amp; Exchange</span>
+  </div>
+  <div class="ann-right">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+  </div>
+</div>
+
+<!-- ── NAV ─────────────────────────────────────────────────── -->
+<nav class="main-nav">
+  <div class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">YUGAN<span>TRA</span></div>
+  <ul class="nav-links">
+    <li><a href="#" class="active" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Home</a></li>
+    <li><a href="#stoles-section">Stoles &amp; Dupattas</a></li>
+    <li><a href="#shawls-section">Shawls</a></li>
+    <li><a href="#kurta-section">Kurta Sets</a></li>
+    <li><a href="#gallery-section">Editorial</a></li>
+    <li><a href="#brand-section">Our Story</a></li>
+  </ul>
+  <div class="nav-icons">
+    <button class="nav-icon" aria-label="Search" onclick="showToast('Search coming soon')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    </button>
+    <button class="nav-icon" aria-label="Account" onclick="showToast('Login / Register coming soon')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </button>
+    <button class="nav-icon" aria-label="Wishlist" onclick="showToast('Wishlist: ' + wishlist.size + ' item(s)')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    </button>
+    <button class="nav-icon" aria-label="Cart" onclick="showCartSummary()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-badge" id="cart-count">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ── HERO CAROUSEL ────────────────────────────────────────── -->
+<div class="hero-wrap" id="hero">
+  <div class="hero-slides" id="heroSlides">
+
+    <div class="hero-slide">
+      <img src="wetransfer_yugantra-pptx_2026-05-24_0551/shoot amazon edited/23.jpg" alt="Yugantra Collection">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">New Season Collection</p>
+        <h1 class="hero-title"><span class="hw">Where</span> <span class="hw">Tradition</span><br><span class="hw">Meets</span> <span class="hw"><em>Modern</em></span><br><span class="hw">Grace</span></h1>
+        <p class="hero-sub">Handcrafted Indian fashion rooted in heritage and designed for the contemporary soul.</p>
+        <div class="hero-btns">
+          <button class="btn-gold" onclick="document.getElementById('stoles-section').scrollIntoView({behavior:'smooth'})">
+            Shop Now <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </button>
+          <button class="btn-ghost" onclick="document.getElementById('brand-section').scrollIntoView({behavior:'smooth'})">Our Story</button>
+        </div>
+        <div class="hero-tags"><span class="hero-tag">✦ Handcrafted</span><span class="hero-tag">✦ Sustainable</span><span class="hero-tag">✦ Heritage</span></div>
+      </div>
+    </div>
+
+    <div class="hero-slide">
+      <img src="wetransfer_yugantra-pptx_2026-05-24_0551/shoot amazon edited/33.jpg" alt="Heritage Shawls">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">Handwoven Shawls</p>
+        <h1 class="hero-title"><span class="hw">Draped</span> <span class="hw">in</span><br><span class="hw"><em>Heritage</em></span><br><span class="hw">Luxury</span></h1>
+        <p class="hero-sub">Each shawl is a canvas of art — woven by skilled hands, carrying centuries of craft tradition.</p>
+        <div class="hero-btns">
+          <button class="btn-gold" onclick="document.getElementById('shawls-section').scrollIntoView({behavior:'smooth'})">
+            Explore Shawls <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="hero-tags"><span class="hero-tag">✦ Linen &amp; Khadi</span><span class="hero-tag">✦ Hand Woven</span></div>
+      </div>
+    </div>
+
+    <div class="hero-slide">
+      <img src="wetransfer_yugantra-pptx_2026-05-24_0551/shoot amazon edited/39.jpg" alt="Kurta Sets">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">Kurta Sets Collection</p>
+        <h1 class="hero-title"><span class="hw">Artisan</span><br><span class="hw"><em>Crafted</em></span><br><span class="hw">Elegance</span></h1>
+        <p class="hero-sub">Block print, ikat weave and hand embroidery — clothing that tells the story of India's artisan heritage.</p>
+        <div class="hero-btns">
+          <button class="btn-gold" onclick="document.getElementById('kurta-section').scrollIntoView({behavior:'smooth'})">
+            Shop Kurta Sets <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="hero-tags"><span class="hero-tag">✦ Block Print</span><span class="hero-tag">✦ Ikat Weave</span></div>
+      </div>
+    </div>
+
+    <div class="hero-slide">
+      <img src="wetransfer_yugantra-pptx_2026-05-24_0551/shoot amazon edited/24.jpg" alt="Collection">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">Handcrafted Dupattas</p>
+        <h1 class="hero-title"><span class="hw">The</span> <span class="hw">Art</span> <span class="hw">of</span><br><span class="hw"><em>Weaving</em></span><br><span class="hw">Stories</span></h1>
+        <p class="hero-sub">From fine dupattas to statement shawls — accessories that complete every Indian ensemble.</p>
+        <div class="hero-btns">
+          <button class="btn-gold" onclick="document.getElementById('stoles-section').scrollIntoView({behavior:'smooth'})">
+            Discover Now <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="hero-tags"><span class="hero-tag">✦ Natural Fabrics</span><span class="hero-tag">✦ Free Shipping ₹1999+</span></div>
+      </div>
+    </div>
+
+    <div class="hero-slide">
+      <img src="wetransfer_yugantra-pptx_2026-05-24_0551/shoot amazon edited/36.jpg" alt="Lifestyle">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">Lifestyle Edit</p>
+        <h1 class="hero-title"><span class="hw">Timeless</span><br><span class="hw"><em>Indian</em></span><br><span class="hw">Fashion</span></h1>
+        <p class="hero-sub">Rooted in craft, styled for today. Explore our curated range of handcrafted Indian fashion.</p>
+        <div class="hero-btns">
+          <button class="btn-gold" onclick="document.getElementById('cats-section').scrollIntoView({behavior:'smooth'})">
+            Shop the Edit <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <button class="hero-prev" id="heroPrev">&#8249;</button>
+  <button class="hero-next" id="heroNext">&#8250;</button>
+  <div class="hero-dots" id="heroDots"></div>
+</div>
+
+<!-- ── FEATURE STRIP ────────────────────────────────────────── -->
+<div class="feat-strip">
+  <div class="feat-grid">
+    <div class="feat-item">
+      <div class="feat-icon">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"><path d="M16 4C16 4 8 8 8 16C8 20 10 22 12 23"/><path d="M16 4C16 4 24 8 24 16C24 20 22 22 20 23"/><path d="M10 26 Q16 29 22 26"/><path d="M12 23 Q16 26 20 23"/><circle cx="16" cy="16" r="3" fill="rgba(201,169,110,0.3)"/></svg>
+      </div>
+      <div><p class="feat-title">Handcrafted</p><p class="feat-desc">Every piece made by skilled artisans</p></div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"><path d="M16 28C10 24 4 18 4 12A6 6 0 0 1 16 8A6 6 0 0 1 28 12C28 18 22 24 16 28Z"/><path d="M16 8L16 20"/><path d="M12 13L16 17L20 13"/></svg>
+      </div>
+      <div><p class="feat-title">Natural &amp; Sustainable</p><p class="feat-desc">Linen, khadi &amp; eco-friendly fabrics</p></div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="7"/><path d="M12 16L14.5 18.5L20 13"/></svg>
+      </div>
+      <div><p class="feat-title">Premium Quality</p><p class="feat-desc">Timeless design, uncompromised craft</p></div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="10" width="20" height="14" rx="2"/><path d="M22 14L28 17L28 24L22 24"/><circle cx="8" cy="26" r="2.5"/><circle cx="20" cy="26" r="2.5"/><path d="M6 10L9 4L18 4L22 10"/></svg>
+      </div>
+      <div><p class="feat-title">Free Shipping</p><p class="feat-desc">Free on all orders above ₹1999</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SHOP BY CATEGORY ────────────────────────────────────── -->
+<section class="cats-section" id="cats-section">
+  <div class="sec-head reveal">
+    <div>
+      <p class="sec-eyebrow">Browse Collections</p>
+      <h2 class="sec-title">Shop by <em>Category</em></h2>
+      <p class="sec-desc">Handcrafted stoles, dupattas, shawls and kurta sets — each piece rooted in Indian craft tradition.</p>
+    </div>
+  </div>
+  <div class="cats-grid reveal">
+    <div class="cat-card" onclick="document.getElementById('stoles-section').scrollIntoView({behavior:'smooth'})">
+      <img src="wetransfer_yugantra-pptx_2026-05-24_0551/shoot amazon edited/26.jpg" alt="Stoles & Dupattas">
+      <div class="cat-card-over"></div>
+      <div class="cat-card-body">
+        <p class="cat-card-name">Stoles &amp; Dupattas</p>
+        <p class="cat-card-count">9 Products</p>
+        <span class="cat-card-link">Shop Now <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span>
+      </div>
+    </div>
+    <div class="cat-card" onclick="document.getElementById('shawls-section').scrollIntoView({behavior:'smooth'})">
+      <img src="wetransfer_yugantra-pptx_2026-05-24_0551/shoot amazon edited/15.jpg" alt="Shawls">
+      <div class="cat-card-over"></div>
+      <div class="cat-card-body">
+        <p class="cat-card-name">Shawls</p>
+        <p class="cat-card-count">4 Products</p>
+        <span class="cat-card-link">Shop Now <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span>
+      </div>
+    </div>
+    <div class="cat-card" onclick="document.getElementById('kurta-section').scrollIntoView({behavior:'smooth'})">
+      <img src="wetransfer_yugantra-pptx_2026-05-24_0551/shoot amazon edited/8.jpg" alt="Kurta Sets">
+      <div class="cat-card-over"></div>
+      <div class="cat-card-body">
+        <p class="cat-card-name">Kurta Sets</p>
+        <p class="cat-card-count">6 Products</p>
+        <span class="cat-card-link">Shop Now <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- ── STOLES & DUPATTAS ────────────────────────────────────── -->
+<section id="stoles-section" style="background:#FAF7F2">
+  <div class="sec-head reveal">
+    <div>
+      <p class="sec-eyebrow">Handwoven Accessories</p>
+      <h2 class="sec-title">Stoles &amp; <em>Dupattas</em></h2>
+      <p class="sec-desc">Lightweight handwoven stoles and dupattas in khadi, linen and cotton — crafted in vibrant checks, stripes and plaids.</p>
+    </div>
+    <a href="#" class="link-arrow">View All <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+  </div>
+  <div class="prod-grid-4 reveal" id="stoles-grid"></div>
+</section>
+
+<!-- ── SHAWLS ───────────────────────────────────────────────── -->
+<section class="shawls-section" id="shawls-section">
+  <div class="sec-head reveal">
+    <div>
+      <p class="sec-eyebrow">Statement Wraps</p>
+      <h2 class="sec-title">Heritage <em>Shawls</em></h2>
+      <p class="sec-desc">Bold handwoven plaid shawls in indigo, mustard and olive — luxurious statement pieces rooted in traditional weaving.</p>
+    </div>
+    <a href="#" class="link-arrow" style="color:var(--gold)">View All <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+  </div>
+  <div class="shawls-grid reveal" id="shawls-grid"></div>
+</section>
+
+<!-- ── KURTA SETS ───────────────────────────────────────────── -->
+<section id="kurta-section" style="background:var(--cream-d)">
+  <div class="sec-head reveal">
+    <div>
+      <p class="sec-eyebrow">Indian Clothing</p>
+      <h2 class="sec-title">Kurta <em>Sets</em></h2>
+      <p class="sec-desc">Block print, ikat weave and hand embroidery — clothing that celebrates India's artisan heritage in every stitch.</p>
+    </div>
+    <a href="#" class="link-arrow">View All <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+  </div>
+  <div class="prod-grid-3 reveal" id="kurta-grid"></div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- ── LIFESTYLE GALLERY ────────────────────────────────────── -->
+<section class="gallery-section" id="gallery-section">
+  <div class="sec-head reveal">
+    <div>
+      <p class="sec-eyebrow">Editorial</p>
+      <h2 class="sec-title">The <em>Yugantra</em> Edit</h2>
+      <p class="sec-desc">Artisan craft meets modern aesthetics — a visual celebration of Indian textile heritage.</p>
+    </div>
+  </div>
+  <div class="gallery-mosaic reveal">
+    <!-- Row 1: tall + 3 regular -->
+    <div class="gm-item tall"><img src="wetransfer_yugantra-pptx_2026-05-24_0551/shoot amazon edited/22.jpg" alt="Editorial 1"><div class="g-over"><span class="g-tag">Heritage Edit</span></div></div>
+    <div class="gm-item"><img src="wetransfer_yugantra-pptx_2026-05-24_0551/shoot amazon edited/30.jpg" alt="Lifestyle 1"><div class="g-over"><span class="g-tag">Lifestyle</span></div></div>
+    <div class="gm-item"><img src="wetransfer_yugantra-pptx_2026-05-24_0551/shoot amazon edited/12-1.jpg" alt="Kurta Edit"><div class="g-over"><span class="g-tag">Kurta Edit</span></div></div>
+    <div class="gm-item"><img src="wetransfer_yugantra-pptx_2026-05-24_0551/shoot amazon edited/35.jpg" alt="Ikat"><div class="g-over"><span class="g-tag">Ikat Weave</span></div></div>
+    <!-- Row 2: (tall continues) + 3 regular -->
+    <div class="gm-item"><img src="wetransfer_yugantra-pptx_2026-05-24_0551/shoot amazon edited/16.jpg" alt="Shawl"><div class="g-over"><span class="g-tag">Shawl Edit</span></div></div>
+    <div class="gm-item"><img src="wetransfer_yugantra-pptx_2026-05-24_0551/shoot amazon edited/18.jpg" alt="Lifestyle 2"><div class="g-over"><span class="g-tag">Woven Art</span></div></div>
+    <div class="gm-item"><img src="wetransfer_yugantra-pptx_2026-05-24_0551/shoot amazon edited/27.jpg" alt="Drama"><div class="g-over"><span class="g-tag">Drama</span></div></div>
+    <!-- Row 3 -->
+    <div class="gm-item"><img src="wetransfer_yugantra-pptx_2026-05-24_0551/shoot amazon edited/40.jpg" alt="Moody"><div class="g-over"><span class="g-tag">Moody</span></div></div>
+    <div class="gm-item"><img src="wetransfer_yugantra-pptx_2026-05-24_0551/shoot amazon edited/34.jpg" alt="Artisan"><div class="g-over"><span class="g-tag">Artisan</span></div></div>
+    <div class="gm-item"><img src="wetransfer_yugantra-pptx_2026-05-24_0551/shoot amazon edited/3-1.jpg" alt="Dupatta"><div class="g-over"><span class="g-tag">Dupatta</span></div></div>
+    <div class="gm-item"><img src="wetransfer_yugantra-pptx_2026-05-24_0551/shoot amazon edited/3-2.jpg" alt="Heritage"><div class="g-over"><span class="g-tag">Heritage</span></div></div>
+  </div>
+</section>
+
+<!-- ── BRAND STORY ──────────────────────────────────────────── -->
+<section class="brand-section" id="brand-section">
+  <div class="brand-imgs reveal">
+    <div class="brand-img-main">
+      <img src="wetransfer_yugantra-pptx_2026-05-24_0551/shoot amazon edited/10-1.jpg" alt="Our Craft">
+    </div>
+    <div class="brand-img-sm">
+      <img src="wetransfer_yugantra-pptx_2026-05-24_0551/shoot amazon edited/21.jpg" alt="Artisan">
+    </div>
+    <div class="brand-img-sm">
+      <img src="wetransfer_yugantra-pptx_2026-05-24_0551/shoot amazon edited/9-1.jpg" alt="Craft Detail">
+    </div>
+  </div>
+  <div class="brand-text reveal">
+    <p class="sec-eyebrow">Our Story</p>
+    <h2 class="sec-title">Rooted in <em>Heritage</em>,<br>Designed for Today</h2>
+    <p>Yugantra — meaning "a new era of tradition" — was born from a deep reverence for India's textile heritage and a vision to bring handcrafted artisan fashion to the modern wardrobe.</p>
+    <p>Every piece in our collection is woven, printed or embroidered by hand by skilled artisans across India, using natural fabrics like khadi, linen, and pure cotton. We believe that wearing handcrafted fashion is an act of preserving culture.</p>
+    <p>From bold plaid shawls to ikat kurta sets, each Yugantra piece carries the imprint of a human hand — imperfect, intentional, irreplaceable.</p>
+    <div class="brand-stats">
+      <div><span class="stat-num">50+</span><p class="stat-lbl">Artisan Families</p></div>
+      <div><span class="stat-num">100%</span><p class="stat-lbl">Natural Fabrics</p></div>
+      <div><span class="stat-num">5K+</span><p class="stat-lbl">Happy Customers</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ─────────────────────────────────────────── -->
+<section style="background:var(--cream);padding:88px 56px">
+  <div class="sec-head reveal">
+    <div>
+      <p class="sec-eyebrow">Customer Love</p>
+      <h2 class="sec-title">What Our <em>Customers</em> Say</h2>
+    </div>
+  </div>
+  <div class="testi-grid reveal">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The Indigo Mustard Shawl is absolutely stunning. The quality is exceptional — soft, lightweight yet warm. I've received so many compliments. Yugantra truly delivers on its promise of handcrafted luxury."</p>
+      <p class="testi-name">Priya Mehta</p><p class="testi-city">Mumbai</p>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I ordered the Teal Block Print Kurta Set and it exceeded all expectations. The fabric, the print quality, the stitching — every detail is perfect. This is artisan fashion at its finest."</p>
+      <p class="testi-name">Ananya Krishnan</p><p class="testi-city">Bangalore</p>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The handwoven check dupatta arrived beautifully packaged with a handwritten card. The texture is so authentic — you can feel the craft in every thread. A brand that truly cares about its heritage."</p>
+      <p class="testi-name">Divya Sharma</p><p class="testi-city">Delhi</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── NEWSLETTER ───────────────────────────────────────────── -->
+<div class="newsletter">
+  <div class="nl-text">
+    <h2>Join the Yugantra Circle</h2>
+    <p>Early access to new collections, artisan stories and exclusive offers.</p>
+  </div>
+  <div class="nl-form">
+    <input class="nl-input" type="email" placeholder="Your email address" aria-label="Email">
+    <button class="nl-btn" onclick="showToast('Thank you! You\'re now part of the Yugantra family.')">Subscribe</button>
+  </div>
+</div>
+
+<!-- ── FOOTER ───────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">YUGAN<span>TRA</span></div>
+      <p>Handcrafted Indian fashion rooted in heritage and designed for the contemporary soul. Crafted with love by artisan families across India.</p>
+      <div class="footer-socials">
+        <div class="footer-soc"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></div>
+        <div class="footer-soc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+        <div class="footer-soc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></div>
+        <div class="footer-soc"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.1.12.112.225.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg></div>
+      </div>
+    </div>
+    <div>
+      <p class="footer-heading">Shop</p>
+      <div class="footer-links">
+        <a href="#stoles-section">Stoles &amp; Dupattas</a>
+        <a href="#shawls-section">Shawls</a>
+        <a href="#kurta-section">Kurta Sets</a>
+        <a href="#">New Arrivals</a>
+        <a href="#">Sale</a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-heading">Help</p>
+      <div class="footer-links">
+        <a href="#">Shipping Policy</a>
+        <a href="#">Returns &amp; Exchange</a>
+        <a href="#">Size Guide</a>
+        <a href="#">Track Order</a>
+        <a href="#">FAQs</a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-heading">Company</p>
+      <div class="footer-links">
+        <a href="#brand-section">Our Story</a>
+        <a href="#">Artisan Partners</a>
+        <a href="#">Sustainability</a>
+        <a href="#">Blog</a>
+        <a href="#">Contact Us</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Yugantra. All rights reserved. Crafted with ♥ in India.</span>
+    <div class="footer-payments">
+      <span class="pay-badge">UPI</span><span class="pay-badge">Visa</span>
+      <span class="pay-badge">Mastercard</span><span class="pay-badge">Net Banking</span><span class="pay-badge">COD</span>
+    </div>
+  </div>
+</footer>
+
+<div id="pdp-overlay" class="po"></div>
+<div id="cart-overlay" class="po"></div>
+
+<div id="toast"></div>
+
+<script>
+/* ════════════════════════════════════════════
+   IMAGE HELPER
+════════════════════════════════════════════ */
+const IMG = f => `wetransfer_yugantra-pptx_2026-05-24_0551/shoot amazon edited/${f}`;
+
+/* ════════════════════════════════════════════
+   PRODUCT DATA
+════════════════════════════════════════════ */
+const STOLES = [
+  { id:'s1', name:'Khadi Plaid Dupatta',        cat:'Stoles & Dupattas', price:1650, mrp:2100, badge:'Bestseller', bc:'',          img:'3.jpg',    imgH:'3-1.jpg'  },
+  { id:'s2', name:'Linen Stripe Stole',          cat:'Stoles & Dupattas', price:1450, mrp:1800, badge:'',          bc:'',          img:'5.jpg',    imgH:'5-1.jpg'  },
+  { id:'s3', name:'Multicolor Check Dupatta',    cat:'Stoles & Dupattas', price:1750, mrp:2200, badge:'New',       bc:'badge-new', img:'11.jpg',   imgH:'11-1.jpg' },
+  { id:'s4', name:'Grey Plaid Stole',            cat:'Stoles & Dupattas', price:1850, mrp:2400, badge:'',          bc:'',          img:'4.jpg',    imgH:'4-1.jpg'  },
+  { id:'s5', name:'Rainbow Stripe Dupatta',      cat:'Stoles & Dupattas', price:1650, mrp:2000, badge:'Trending',  bc:'badge-trend', img:'21.jpg', imgH:'22.jpg'   },
+  { id:'s6', name:'Pastel Dream Stole',          cat:'Stoles & Dupattas', price:1550, mrp:1950, badge:'New',       bc:'badge-new', img:'17.jpg',   imgH:'40.jpg'   },
+  { id:'s7', name:'Smoke & Sage Dupatta',        cat:'Stoles & Dupattas', price:1850, mrp:2300, badge:'New',       bc:'badge-new', img:'26.jpg',   imgH:'27.jpg'   },
+  { id:'s8', name:'Ivory Teal Check Stole',      cat:'Stoles & Dupattas', price:1750, mrp:2200, badge:'',          bc:'',          img:'29.jpg',   imgH:'30.jpg'   },
+  { id:'s9', name:'Handwoven Stripe Dupatta',    cat:'Stoles & Dupattas', price:1550, mrp:1950, badge:'',          bc:'',          img:'6.jpg',    imgH:'6-1.jpg'  },
+];
+
+const SHAWLS = [
+  { id:'sh1', name:'Indigo Mustard Heritage Shawl', cat:'Shawls', price:2450, mrp:3100, badge:'Bestseller', bc:'',          img:'15.jpg',  imgH:'15-1.jpg' },
+  { id:'sh2', name:'Bold Plaid Artisan Shawl',       cat:'Shawls', price:2650, mrp:3300, badge:'New',       bc:'snew',      img:'2-2.jpg', imgH:'16.jpg'   },
+  { id:'sh3', name:'Blue Olive Heritage Shawl',      cat:'Shawls', price:2350, mrp:2950, badge:'',          bc:'',          img:'37.jpg',  imgH:'33.jpg'   },
+  { id:'sh4', name:'Dramatic Plaid Wrap',            cat:'Shawls', price:2550, mrp:3200, badge:'Trending',  bc:'strend',    img:'18.jpg',  imgH:'16.jpg'   },
+];
+
+const KURTAS = [
+  { id:'k1', name:'Floral Block Print Kurta Set',   cat:'Kurta Sets', price:2850, mrp:3600, badge:'Bestseller', bc:'',          img:'8.jpg',    imgH:'11-1.jpg' },
+  { id:'k2', name:'Hand Embroidered Kurta Set',     cat:'Kurta Sets', price:3200, mrp:4000, badge:'New',       bc:'badge-new', img:'9.jpg',    imgH:'9-1.jpg'  },
+  { id:'k3', name:'Slate Palazzo Kurta Set',        cat:'Kurta Sets', price:3450, mrp:4300, badge:'',          bc:'',          img:'14.jpg',   imgH:'14.jpg'   },
+  { id:'k4', name:'Indigo Ikat Kurta Set',          cat:'Kurta Sets', price:3100, mrp:3900, badge:'Trending',  bc:'badge-trend', img:'10-1.jpg',imgH:'12-1.jpg' },
+  { id:'k5', name:'Teal Block Print Kurta Set',     cat:'Kurta Sets', price:2950, mrp:3700, badge:'New',       bc:'badge-new', img:'36.jpg',   imgH:'39.jpg'   },
+  { id:'k6', name:'Blue Ikat Print Kurti',          cat:'Kurta Sets', price:2400, mrp:3000, badge:'',          bc:'',          img:'34.jpg',   imgH:'35.jpg'   },
+];
+
+/* ════════════════════════════════════════════
+   CART & WISHLIST
+════════════════════════════════════════════ */
+let cart = [];
+let wishlist = new Set();
+
+function fmt(n) { return '₹' + n.toLocaleString('en-IN'); }
+function pct(p, m) { return Math.round((1-p/m)*100); }
+function getCount() { return cart.reduce((s,i)=>s+i.qty,0); }
+function updateBadge() { document.getElementById('cart-count').textContent = getCount(); }
+
+function addToCart(id, name, price) {
+  const ex = cart.find(i=>i.id===id);
+  if (ex) ex.qty++; else cart.push({id,name,price,qty:1});
+  updateBadge();
+  showToast(`Added "${name}" to cart!`);
+}
+
+function showCartSummary() {
+  if (!cart.length) { showToast('Your cart is empty'); return; }
+  const total = cart.reduce((s,i)=>s+i.price*i.qty, 0);
+  showToast(`Cart: ${getCount()} item(s) — Total ${fmt(total)}`);
+}
+
+function toggleWish(e, id, name) {
+  e.stopPropagation();
+  const btn = e.currentTarget;
+  if (wishlist.has(id)) {
+    wishlist.delete(id);
+    btn.classList.remove('active');
+    showToast('Removed from wishlist');
+  } else {
+    wishlist.add(id);
+    btn.classList.add('active');
+    showToast(`"${name}" added to wishlist ♥`);
+  }
+}
+
+/* ════════════════════════════════════════════
+   RENDER PRODUCT CARDS
+════════════════════════════════════════════ */
+function makeCard(p) {
+  const off = pct(p.price, p.mrp);
+  const badge = p.badge ? `<span class="prod-badge ${p.bc}">${p.badge}</span>` : '';
+  return `
+  <div class="prod-card">
+    <div class="prod-img-wrap">
+      ${badge}
+      <img class="img-primary" src="${IMG(p.img)}" alt="${p.name}" loading="lazy">
+      <img class="img-hover"   src="${IMG(p.imgH)}" alt="${p.name}" loading="lazy">
+      <button class="prod-wish" data-id="${p.id}" onclick="toggleWish(event,'${p.id}','${p.name.replace(/'/g,"\\'")}')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E05252" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </button>
+    </div>
+    <div class="prod-info">
+      <p class="prod-cat">${p.cat}</p>
+      <p class="prod-name">${p.name}</p>
+      <div class="prod-price-row">
+        <span class="prod-price">${fmt(p.price)}</span>
+        <span class="prod-mrp">${fmt(p.mrp)}</span>
+        <span class="prod-off">${off}% off</span>
+      </div>
+    </div>
+    <button class="prod-add" onclick="addToCart('${p.id}','${p.name.replace(/'/g,"\\'")}',${p.price})">Add to Cart</button>
+  </div>`;
+}
+
+function makeShawlCard(p) {
+  const off = pct(p.price, p.mrp);
+  const badge = p.badge ? `<span class="shawl-badge ${p.bc}">${p.badge}</span>` : '';
+  return `
+  <div class="shawl-card">
+    ${badge}
+    <div class="shawl-card-img">
+      <img src="${IMG(p.img)}" alt="${p.name}" loading="lazy">
+    </div>
+    <div class="shawl-card-over"></div>
+    <div class="shawl-card-info">
+      <p class="shawl-card-cat">${p.cat}</p>
+      <p class="shawl-card-name">${p.name}</p>
+      <div class="shawl-price-row">
+        <span class="shawl-price">${fmt(p.price)}</span>
+        <span class="shawl-mrp">${fmt(p.mrp)}</span>
+        <span class="shawl-off">${off}% off</span>
+      </div>
+      <button class="shawl-add" onclick="addToCart('${p.id}','${p.name.replace(/'/g,"\\'")}',${p.price})">Add to Cart</button>
+    </div>
+  </div>`;
+}
+
+document.getElementById('stoles-grid').innerHTML = STOLES.map(makeCard).join('');
+document.getElementById('shawls-grid').innerHTML = SHAWLS.map(makeShawlCard).join('');
+document.getElementById('kurta-grid').innerHTML  = KURTAS.map(makeCard).join('');
+
+/* ════════════════════════════════════════════
+   HERO CAROUSEL
+════════════════════════════════════════════ */
+(function(){
+  const track = document.getElementById('heroSlides');
+  const dotsEl = document.getElementById('heroDots');
+  const total = track.children.length;
+  let cur = 0, timer;
+
+  for (let i = 0; i < total; i++) {
+    const d = document.createElement('button');
+    d.className = 'hero-dot' + (i===0?' active':'');
+    d.setAttribute('aria-label','Slide '+(i+1));
+    d.addEventListener('click', ()=>goTo(i));
+    dotsEl.appendChild(d);
+  }
+
+  function goTo(n) {
+    cur = (n+total)%total;
+    track.style.transform = `translateX(-${cur*100}%)`;
+    document.querySelectorAll('.hero-dot').forEach((d,i)=>d.classList.toggle('active',i===cur));
+    triggerWords(track.children[cur]);
+    resetTimer();
+  }
+  function triggerWords(slideEl) {
+    slideEl.querySelectorAll('.hw').forEach((w, i) => {
+      w.classList.remove('run');
+      void w.offsetWidth; // force reflow to restart animation
+      w.style.animationDelay = (0.1 + i * 0.2) + 's';
+      w.classList.add('run');
+    });
+  }
+  function resetTimer() {
+    clearInterval(timer);
+    timer = setInterval(()=>goTo(cur+1), 4800);
+  }
+
+  document.getElementById('heroPrev').addEventListener('click', ()=>goTo(cur-1));
+  document.getElementById('heroNext').addEventListener('click', ()=>goTo(cur+1));
+  document.getElementById('hero').addEventListener('mouseenter', ()=>clearInterval(timer));
+  document.getElementById('hero').addEventListener('mouseleave', resetTimer);
+  triggerWords(track.children[0]);
+  resetTimer();
+})();
+
+/* ════════════════════════════════════════════
+   TOAST
+════════════════════════════════════════════ */
+let _toastT;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(_toastT);
+  _toastT = setTimeout(()=>t.classList.remove('show'), 3200);
+}
+
+/* ════════════════════════════════════════════
+   SCROLL REVEAL
+════════════════════════════════════════════ */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(()=>e.target.classList.add('visible'), i*90);
+      obs.unobserve(e.target);
+    }
+  });
+}, {threshold: 0.08});
+
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* ════════════════════════════════════════════
+   NAV ACTIVE
+════════════════════════════════════════════ */
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', function(){
+    document.querySelectorAll('.nav-links a').forEach(l=>l.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
